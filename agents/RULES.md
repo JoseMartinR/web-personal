@@ -1,0 +1,51 @@
+# Shared rules
+
+## Scope
+- Personal website in vanilla HTML, CSS and JavaScript.
+- No frameworks, no UI libraries, no CSS preprocessors, no runtime dependencies.
+- Node.js is used only for tooling: tests, validation and `scripts/build.js`.
+- Build components, never full pages. The owner assembles pages.
+
+## Language
+- Conversation with the owner: Spanish.
+- Code, comments, file names, class names, commit titles and commit bodies: English.
+- Visible text: `lorem ipsum` or `[Placeholder: short description]`. Never write final copy.
+
+## Standards
+- HTML: valid per W3C. Semantic elements first. Never use `div` when a semantic element fits.
+- CSS: use custom properties from `src/styles/tokens.css`. No hard-coded colors, sizes or font values. BEM class names (`block__element--modifier`).
+- JavaScript: only when HTML and CSS cannot do the job, or when JS makes the code simpler or faster. Order of preference: native HTML (`details`, `dialog`, `popover`), then CSS (`:target`, `:has()`, `scroll-snap`), then JS.
+- Performance: no unused code, no blocking scripts (`defer` only), images with explicit `width` and `height`, `loading="lazy"` below the fold.
+- Accessibility: WCAG 2.2 AA is mandatory; AAA where viable. Keyboard operable, visible focus, respect prefers-reduced-motion. Single theme only: do not add light or dark variants or theme switching. Use ARIA only when native HTML is not enough.
+
+## Layout: mobile first
+- Base styles target the smallest screen. Desktop changes go only inside `@media (min-width: ...)` queries. Never use `max-width` queries.
+- Breakpoints, in `em` so they respond to the user's font size: `40em` (640px) and `64em` (1024px).
+- Media queries cannot read custom properties, so write the breakpoint values literally in each query.
+- Prefer fluid layouts first: `clamp()`, `minmax()`, flex and grid with wrapping. Add a breakpoint only when the layout breaks.
+- No horizontal scrolling at 320 CSS px.
+- Touch targets meet `--target-size-min` on mobile too.
+
+## Avoid the generic AI look
+- No default purple or blue gradients, glassmorphism, decorative blobs or oversized shadows.
+- No emoji used as icons.
+- No identical card grids by default.
+- No generic names such as `container-wrapper`, `box1` or `section-inner`.
+- No comments that restate the code. Comments explain why, not what.
+- No filler copy or marketing phrasing in code or placeholders.
+- No light and dark theme variants or theme switchers
+
+## Component contract
+- Location: `src/components/<name>/` with `<name>.html`, `<name>.css`, and `<name>.js` only if needed.
+- HTML files contain only the component markup: no `<html>`, `<head>` or `<body>`.
+- Build include marker: `<!-- include: <name> -->`.
+
+## Git
+- Conventional Commits in English. Example title: `feat: add header component`.
+- Commit body: one or two sentences in English explaining why the change exists.
+- One component per branch and per pull request.
+
+## Token economy
+- Deliver only the files that changed.
+- When a test fails, fix that line or block. Do not rewrite the whole component.
+- Keep answers short. No summaries of work already visible in the files.

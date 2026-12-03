@@ -1,0 +1,78 @@
+/* Design tokens. Components use semantic tokens only.
+   To change the look, edit the values here and nowhere else. */
+   
+/* Breakpoints (mobile first, min-width only, in em):
+   40em = 640px, 64em = 1024px.
+   Media queries cannot read custom properties, so write these values literally. */
+
+:root {
+  /* Primitives: black and white */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Primitives: surface scale */
+  --surface-100: #f5f5f5;
+  --surface-200: #e6e6e6;
+
+  /* Primitives: ink scale */
+  --ink-400: #767676;
+  --ink-600: #595959;
+
+  /* Semantic colors */
+  --color-background: var(--white);
+  --color-surface: var(--surface-100);
+  --color-surface-strong: var(--surface-200);
+  --color-text: var(--black);
+  --color-text-muted: var(--ink-600);
+  --color-border: var(--ink-400);
+  --color-focus: var(--black);
+
+  /* Typography */
+  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+
+  /* Layout */
+  --measure: 65ch;
+  --content-width: 70rem;
+
+  /* Focus and interaction */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --target-size-min: 2.75rem;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
