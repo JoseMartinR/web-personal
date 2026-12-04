@@ -2,6 +2,11 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-04: Class naming
+
+- **Kebab-case with component prefix.** Classes such as `site-header-nav`. Reason: readable and common in hand-written CSS, without the rigid BEM syntax.
+- **State classes with `is-`.** Reason: a single, predictable pattern for states.
+
 ## 2026-12-04: Palette, language and header approach
 
 - **Palette.** Off-white background, soft black text, and three grays with graphite as the middle value. Reason: less harsh than pure white and black, with a deliberate neutral scale.

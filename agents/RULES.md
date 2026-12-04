@@ -13,7 +13,7 @@
 
 ## Standards
 - HTML: valid per W3C. Semantic elements first. Never use `div` when a semantic element fits.
-- CSS: use custom properties from `src/styles/tokens.css`. No hard-coded colors, sizes or font values. BEM class names (`block__element--modifier`).
+- CSS: use custom properties from `src/styles/tokens.css`. No hard-coded colors, sizes or font values. Class names in kebab-case, prefixed by their component (site-header-nav). States use the is- prefix (is-open). No double underscores or double hyphens.
 - JavaScript: only when HTML and CSS cannot do the job, or when JS makes the code simpler or faster. Order of preference: native HTML (`details`, `dialog`, `popover`), then CSS (`:target`, `:has()`, `scroll-snap`), then JS.
 - Performance: no unused code, no blocking scripts (`defer` only), images with explicit `width` and `height`, `loading="lazy"` below the fold.
 - Accessibility: WCAG 2.2 AA is mandatory; AAA where viable. Keyboard operable, visible focus, respect prefers-reduced-motion. Single theme only: do not add light or dark variants or theme switching. Use ARIA only when native HTML is not enough.
