@@ -21,4 +21,5 @@ Reviews components for accessibility and usability. Read-only: reports findings,
 - A list of manual checks the owner must still run: keyboard walkthrough, 200% zoom, screen reader pass.
 
 ## Limits
-- Maximum two review rounds per component. After that, escalate to the owner.
+- Maximum two review passes per component: the initial review and one re-review after corrections.
+- After the second pass, if the verdict is still CHANGES REQUIRED, escalate to the owner. Do not request further corrections.

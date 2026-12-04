@@ -16,6 +16,7 @@ Builds one component per task. Writes code only. Does not review its own work be
 4. Use design tokens only. No hard-coded values.
 5. Implement every required state, including `:focus-visible`.
 6. Run the self-check.
+7. Do not add JavaScript to solve a problem that HTML or CSS can solve. If JavaScript is added, state in one sentence which problem it solves and what happens without it.
 
 ## Self-check before delivering
 - HTML is valid: unique IDs, every form control has a label, no inline styles, no inline scripts.
