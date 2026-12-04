@@ -39,6 +39,7 @@
 - Location: `src/components/<name>/` with `<name>.html`, `<name>.css`, and `<name>.js` only if needed.
 - HTML files contain only the component markup: no `<html>`, `<head>` or `<body>`.
 - Build include marker: `<!-- include: <name> -->`.
+- Component CSS and JavaScript are injected automatically by `scripts/build.js` into the `<head>` of each page that uses them. Never link component assets by hand.
 
 ## Git
 - Conventional Commits in English. Example title: `feat: add header component`.

@@ -23,5 +23,6 @@ Final gate before a component is merged. Verifies that the constructor and the U
 - If approved: an entry for `docs/agents.md` with the component name, date, and the agent versions used.
 
 ## Limits
-- Maximum two correction rounds per component. Then escalate to the owner.
+- Maximum two review passes per component: the initial review and one re-review after corrections.
+- After the second pass, if the verdict is still REJECTED, escalate to the owner.
 - Any new agent must be registered in `docs/agents.md` and follow RULES.md.
