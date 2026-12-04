@@ -6,26 +6,22 @@
    Media queries cannot read custom properties, so write these values literally. */
 
 :root {
-  /* Primitives: black and white */
-  --white: #fff;
-  --black: #000;
-
-  /* Primitives: surface scale */
-  --surface-100: #f5f5f5;
-  --surface-200: #e6e6e6;
-
-  /* Primitives: ink scale */
-  --ink-400: #767676;
-  --ink-600: #595959;
+  /* Primitives: colors */
+  --off-white: #f5f5f3;
+  --soft-black: #1a1a1a;
+  --gray-light: #e4e4e1;
+  --gray-graphite: #4a4d52;
+  --gray-dark: #2b2d31;
 
   /* Semantic colors */
-  --color-background: var(--white);
-  --color-surface: var(--surface-100);
-  --color-surface-strong: var(--surface-200);
-  --color-text: var(--black);
-  --color-text-muted: var(--ink-600);
-  --color-border: var(--ink-400);
-  --color-focus: var(--black);
+  --color-background: var(--off-white);
+  --color-surface: var(--gray-light);
+  --color-surface-strong: var(--gray-dark);
+  --color-text: var(--soft-black);
+  --color-text-inverse: var(--off-white);
+  --color-text-muted: var(--gray-graphite);
+  --color-border: var(--gray-graphite);
+  --color-focus: var(--soft-black);
 
   /* Typography */
   --font-family-base: system-ui, -apple-system, "Segoe UI", roboto, sans-serif;

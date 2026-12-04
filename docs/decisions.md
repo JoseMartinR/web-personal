@@ -2,6 +2,12 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-04: Palette, language and header approach
+
+- **Palette.** Off-white background, soft black text, and three grays with graphite as the middle value. Reason: less harsh than pure white and black, with a deliberate neutral scale.
+- **Language.** Spanish for now (`lang="es"`). English is planned for the long term. Reason: the site is for Spanish-speaking visitors first.
+- **Header without JavaScript first.** Navigation is built with HTML and CSS. JavaScript is added only if the result is not usable or fails accessibility. Reason: fewer scripts and better performance.
+
 ## 2026-12-03: Project foundations
 
 - **Vanilla stack.** HTML, CSS and JavaScript only, with no frameworks. Reason: performance, clarity and fewer dependencies to maintain.
