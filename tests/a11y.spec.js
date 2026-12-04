@@ -1,0 +1,26 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { readdirSync } from "node:fs";
+
+const pages = readdirSync("dist").filter((file) => file.endsWith(".html"));
+
+const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+for (const pageName of pages) {
+  test.describe(pageName, () => {
+    test("has no WCAG 2.2 AA violations", async ({ page }) => {
+      await page.goto(`/${pageName}`);
+      const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+      expect(results.violations).toEqual([]);
+    });
+
+    test("does not scroll horizontally at 320 px", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(`/${pageName}`);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  });
+}

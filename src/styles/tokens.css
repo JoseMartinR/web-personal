@@ -1,14 +1,14 @@
 /* Design tokens. Components use semantic tokens only.
    To change the look, edit the values here and nowhere else. */
-   
+
 /* Breakpoints (mobile first, min-width only, in em):
    40em = 640px, 64em = 1024px.
    Media queries cannot read custom properties, so write these values literally. */
 
 :root {
   /* Primitives: black and white */
-  --white: #ffffff;
-  --black: #000000;
+  --white: #fff;
+  --black: #000;
 
   /* Primitives: surface scale */
   --surface-100: #f5f5f5;
@@ -28,8 +28,8 @@
   --color-focus: var(--black);
 
   /* Typography */
-  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-family-base: system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+  --font-family-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
