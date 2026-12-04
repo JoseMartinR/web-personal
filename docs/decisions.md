@@ -2,6 +2,10 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-04: Automatic component assets
+
+- **Per-page bundles.** `build.js` generates one CSS and one JS bundle per page, with only the components that page uses, and injects them into the `<head>`. Reason: no manual links to maintain and each page loads only what it needs.
+
 ## 2026-12-04: Class naming
 
 - **Kebab-case with component prefix.** Classes such as `site-header-nav`. Reason: readable and common in hand-written CSS, without the rigid BEM syntax.
