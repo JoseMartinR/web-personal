@@ -1,0 +1,204 @@
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+  background-color: var(--color-background);
+}
+
+.site-header-logo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  text-decoration-line: none;
+}
+
+.site-header-logo:hover {
+  text-decoration-line: underline;
+}
+
+/* Hidden without JS. The script adds is-enhanced to the header. */
+.site-header-toggle {
+  display: none;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+  min-inline-size: var(--target-size-min);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.is-enhanced .site-header-toggle {
+  display: inline-flex;
+}
+
+.site-header-toggle:hover,
+.site-header-toggle:active {
+  background-color: var(--color-surface-strong);
+  color: var(--color-text-inverse);
+}
+
+/* Mobile, no JS: the dialog is open and sits in the flow under the logo.
+   Mobile, with JS: the script opens it as a modal (see :modal below). */
+.site-header-menu {
+  position: static;
+  flex-basis: 100%;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.site-header-menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modal state: covers the whole viewport. */
+.site-header-menu:modal {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--space-4);
+  background-color: var(--color-background);
+  overflow-y: auto;
+}
+
+.site-header-menu::backdrop {
+  background-color: var(--color-background);
+}
+
+/* Hidden without JS. Shown as the X only in the enhanced mobile modal. */
+.site-header-close {
+  display: none;
+  position: relative;
+  align-self: flex-end;
+  min-block-size: var(--target-size-min);
+  min-inline-size: var(--target-size-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.is-enhanced .site-header-close {
+  display: inline-flex;
+}
+
+.site-header-close:hover,
+.site-header-close:active {
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.site-header-close::before,
+.site-header-close::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--space-6);
+  block-size: var(--space-1);
+  background-color: currentColor;
+}
+
+.site-header-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.site-header-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.site-header-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-block: var(--space-4);
+  list-style: none;
+}
+
+/* Mobile: permanent underline, so links are identifiable without hover. */
+.site-header-link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xl);
+  color: var(--color-text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.site-header-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.site-header-link:active {
+  background-color: var(--color-surface);
+}
+
+.site-header-link[aria-current="page"] {
+  font-weight: var(--font-weight-semibold);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 40em) {
+  .site-header {
+    flex-wrap: nowrap;
+    padding-inline: var(--space-6);
+  }
+
+  .site-header-toggle,
+  .is-enhanced .site-header-toggle,
+  .site-header-close,
+  .is-enhanced .site-header-close {
+    display: none;
+  }
+
+  .site-header-menu,
+  .site-header-menu[open] {
+    display: block;
+    position: static;
+    flex-basis: auto;
+    inline-size: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .site-header-list {
+    flex-direction: row;
+    gap: var(--space-6);
+    padding: 0;
+  }
+
+  .site-header-link {
+    padding-inline: 0;
+    font-size: var(--font-size-base);
+    text-decoration-line: none;
+  }
+
+  .site-header-link:hover {
+    text-decoration-line: underline;
+  }
+}
