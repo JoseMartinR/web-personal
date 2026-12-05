@@ -1,0 +1,116 @@
+/* Mobile first: single column. Copyright and legal links share a row from 40em. */
+
+.site-footer {
+  padding-inline: var(--space-4);
+  padding-block: var(--space-8);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.site-footer-brand {
+  max-inline-size: 22rem;
+}
+
+.site-footer-logo {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.site-footer-tagline {
+  margin-block-start: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.site-footer-social-list,
+.site-footer-legal-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer-social-list {
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+}
+
+.site-footer-legal-list {
+  gap: var(--space-3);
+}
+
+/* Filled circles without border, as in the reference. Native links keep focus from base.css. */
+.site-footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--target-size-min);
+  min-block-size: var(--target-size-min);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+/* Hover is limited to fine pointers so a tap does not leave the link stuck in hover. */
+@media (hover: hover) {
+  .site-footer-social-link:hover {
+    background-color: var(--color-surface-strong);
+    color: var(--color-text-inverse);
+  }
+}
+
+.site-footer-social-link:active {
+  background-color: var(--color-surface-strong);
+  color: var(--color-text-inverse);
+}
+
+/* Icons are sized from the type scale and take the link's text color. */
+.site-footer-social-icon {
+  inline-size: var(--font-size-lg);
+  block-size: var(--font-size-lg);
+  fill: currentcolor;
+}
+
+.site-footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+.site-footer-copyright {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.site-footer-legal-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+}
+
+@media (min-width: 40em) {
+  .site-footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .site-footer-social-list {
+    justify-content: flex-end;
+    margin-block-start: 0;
+  }
+
+  .site-footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

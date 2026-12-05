@@ -2,6 +2,22 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-05: site-footer approved
+
+- **Approved after final supervisor verification.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/site-footer.
+- **Mobile first, single column.** Brand, social links and legal links stack by default. Copyright and legal links share a row from 40em. Reason: RULES.md requires mobile-first layout with `min-width` queries only.
+- **No JavaScript.** Social and legal links are native anchors. Hover is limited to fine pointers, and `:active` gives feedback on touch. Reason: RULES.md allows JavaScript only when HTML and CSS cannot do the job.
+- **Inline SVG icons, hidden from assistive technology.** Each link carries its accessible name in `aria-label`. Reason: RULES.md forbids emoji icons, and screen readers announce the link names.
+- **Touch targets.** Social and legal links use `--target-size-min`. Reason: UX/UI checklist.
+- **Automated checks.** `npm test` passed: build, html-validate, Stylelint, ESLint, Prettier, Playwright accessibility (3 of 3) and Lighthouse CI.
+- **Placeholder links.** Deferred by owner decision, see the entry below. Replace `#cookie-settings` before publishing.
+
+## 2026-12-05: Placeholder links in site-footer deferred
+
+- **Owner decision, deferred (UX-03).** `href="#"` on the social and privacy links, and `href="#cookie-settings"`, remain as placeholders. Reason: the real destinations depend on pages that are not built yet and on a cookie consent modal that is not a component yet.
+- **Condition before publishing.** `#cookie-settings` must point to a real target. The remaining placeholders must be replaced when the other pages are built or the consent modal exists.
+- **Risk accepted by owner.** Until replaced, these links lead nowhere, which is a visible dead end for users.
+
 ## 2026-12-05: site-header approved
 
 - **Approved after final supervisor verification.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/site-header.
