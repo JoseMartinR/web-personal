@@ -2,6 +2,18 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-05: site-header approved
+
+- **Approved after final supervisor verification.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/site-header.
+- **No JavaScript.** The mobile menu uses native `details` and `summary`. Reason: RULES.md allows JavaScript only when HTML and CSS cannot do the job.
+- **Desktop links via `::details-content`.** Links stay visible on desktop when the browser supports it. Without support, the mobile disclosure remains and the links stay reachable by keyboard. Reason: progressive enhancement with an accessible fallback.
+- **Hover limited to fine pointers.** Reason: on touch screens, `:hover` stays active after a tap.
+- **`:active` state on the summary.** Reason: visible feedback for every interactive state (UX/UI checklist).
+- **Tokens only.** Borders use `--border-width-thin` and `--border-width-thick`. The transition uses `--duration-fast`, which becomes 0 under reduced motion.
+- **Accessibility evidence.** Lighthouse CLI scores 100 on mobile and desktop against `dist/`, and the CI threshold is 100. The DevTools score of 96 was not reproduced (see the entry above).
+- **Manual checks.** Keyboard, 200% and 400% zoom, 320 CSS px, reduced motion, NVDA, and Firefox 160.0 passed.
+- **Safari not tested.** Accepted risk by owner decision (see the entry above).
+
 ## 2026-12-05: Lighthouse accessibility verification
 
 - **Verified.** Accessibility score is 100 in Lighthouse CLI on the built `dist/` page, in both mobile and desktop presets, with no binary audit failing. The 96 reported earlier in DevTools was not reproduced; the cause was not isolated (possibly an older build or a different run configuration).
