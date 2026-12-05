@@ -1,0 +1,138 @@
+/* Site header: logo, a details-based menu on mobile, and horizontal links on desktop. */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.site-header-logo {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+/* Closed: the menu sits beside the logo. Open: it takes a full line below the header. */
+.site-header-menu[open] {
+  flex-basis: 100%;
+}
+
+.site-header-summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+  padding-inline: var(--space-4);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+  gap: var(--space-2);
+}
+
+.site-header-summary:active {
+  background-color: var(--color-surface-strong);
+  color: var(--color-text-inverse);
+}
+
+.site-header-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Disclosure indicator. Rotates when the menu is open. */
+.site-header-summary::after {
+  content: "";
+  margin-inline-start: auto;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  border-inline-end: var(--border-width-thick) solid currentcolor;
+  border-block-end: var(--border-width-thick) solid currentcolor;
+  transform: rotate(45deg);
+  transition: transform var(--duration-fast) ease;
+}
+
+.site-header-menu[open] .site-header-summary {
+  background-color: var(--color-surface-strong);
+  color: var(--color-text-inverse);
+}
+
+.site-header-menu[open] .site-header-summary::after {
+  transform: rotate(225deg);
+}
+
+/* Hover applies only to devices with a fine pointer. On touch screens, :hover
+   sticks after a tap, which left the underline and border visible until reload. */
+@media (hover: hover) {
+  .site-header-summary:hover {
+    border-color: var(--color-text);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--border-width-thick);
+  }
+}
+
+.site-header-nav {
+  padding-block: var(--space-2);
+}
+
+.site-header-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header-link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+  padding-inline: var(--space-2);
+}
+
+.site-header-link[aria-current="page"] {
+  font-weight: var(--font-weight-bold);
+  text-decoration-thickness: var(--border-width-thick);
+}
+
+@media (min-width: 64em) {
+  .site-header {
+    flex-wrap: nowrap;
+    padding-inline: var(--space-8);
+  }
+
+  .site-header-menu,
+  .site-header-menu[open] {
+    flex-basis: auto;
+  }
+
+  .site-header-nav {
+    padding-block: 0;
+  }
+
+  .site-header-list {
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+
+  /* With ::details-content, links are always visible and the summary is hidden.
+     Without it, the summary stays as a disclosure button and the links remain
+     reachable by keyboard, so the mobile behavior applies there. */
+  @supports selector(::details-content) {
+    .site-header-summary {
+      display: none;
+    }
+
+    .site-header-menu::details-content {
+      content-visibility: visible;
+    }
+  }
+}

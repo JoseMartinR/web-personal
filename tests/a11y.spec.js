@@ -24,3 +24,11 @@ for (const pageName of pages) {
     });
   });
 }
+
+test("index.html has no WCAG 2.2 AA violations with the mobile menu open", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/index.html");
+  await page.locator(".site-header-summary").click();
+  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  expect(results.violations).toEqual([]);
+});
