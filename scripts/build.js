@@ -38,13 +38,14 @@ for (const page of pages) {
 
   let html = readFileSync(join(pagesDir, page), "utf8").replace(INCLUDE, (_, name) => {
     const file = join(SRC, "components", name, `${name}.html`);
-    html = html.replaceAll("{{year}}", String(new Date().getFullYear()));
     if (!existsSync(file)) {
       throw new Error(`Missing component "${name}" used in ${page}`);
     }
     used.add(name);
     return readFileSync(file, "utf8").trimEnd();
   });
+
+  html = html.replaceAll("{{year}}", String(new Date().getFullYear()));
 
   if (!html.includes("</head>")) {
     throw new Error(`${page} has no closing </head> tag`);
