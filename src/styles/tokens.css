@@ -52,6 +52,10 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
 
+  /* Borders */
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+
   /* Layout */
   --measure: 65ch;
   --content-width: 70rem;
