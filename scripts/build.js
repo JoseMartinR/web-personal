@@ -38,6 +38,7 @@ for (const page of pages) {
 
   let html = readFileSync(join(pagesDir, page), "utf8").replace(INCLUDE, (_, name) => {
     const file = join(SRC, "components", name, `${name}.html`);
+    html = html.replaceAll("{{year}}", String(new Date().getFullYear()));
     if (!existsSync(file)) {
       throw new Error(`Missing component "${name}" used in ${page}`);
     }
