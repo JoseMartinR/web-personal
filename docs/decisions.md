@@ -2,6 +2,10 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-04: Escape scope in keyboard checks
+
+- **Escape only for dialogs and popups.** The APG disclosure pattern does not require Escape. Reason: closing a disclosure with Escape would need JavaScript, which RULES.md only allows when HTML and CSS cannot do the job.
+
 ## 2026-12-04: Automatic component assets
 
 - **Per-page bundles.** `build.js` generates one CSS and one JS bundle per page, with only the components that page uses, and injects them into the `<head>`. Reason: no manual links to maintain and each page loads only what it needs.
