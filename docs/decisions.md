@@ -2,6 +2,18 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-05: Lighthouse accessibility verification
+
+- **Verified.** Accessibility score is 100 in Lighthouse CLI on the built `dist/` page, in both mobile and desktop presets, with no binary audit failing. The 96 reported earlier in DevTools was not reproduced; the cause was not isolated (possibly an older build or a different run configuration).
+
+## 2026-12-05: Safari not tested for site-header
+
+- **Owner decision, accepted risk.** Safari was not tested because no Apple device is available. Risk: `details` and the `::details-content` fallback may differ in Safari, and VoiceOver was not verified. Revisit when a device is available.
+
+## 2026-12-05: Security headers pending
+
+- **Pending project work.** CSP, HSTS, COOP, X-Frame-Options and Trusted Types are not set. They belong in `vercel.json` and affect the whole site, not `site-header`. Revisit in a separate change.
+
 ## 2026-12-04: Escape scope in keyboard checks
 
 - **Escape only for dialogs and popups.** The APG disclosure pattern does not require Escape. Reason: closing a disclosure with Escape would need JavaScript, which RULES.md only allows when HTML and CSS cannot do the job.

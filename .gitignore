@@ -21,3 +21,4 @@ npm-debug.log*
 # Editor and OS files
 .DS_Store
 Thumbs.db
+a11y*.json
