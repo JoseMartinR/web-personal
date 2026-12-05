@@ -14,3 +14,4 @@ The supervisor adds an entry here after approving each component.
 
 | Component | Approved on | Constructor | UX/UI | Supervisor |
 | site-header | 2026-12-05 | 1.0 | 1.0 | 1.0 |
+| site-footer | 2026-12-05 | 1.0 | 1.0 | 1.0 |
