@@ -11,7 +11,7 @@ Final gate before a component is merged. Verifies that the constructor and the U
 ## Checks
 1. Scope: one component, no full pages, no new dependencies, no framework code.
 2. Language: code, comments and commits in English. Visible text is placeholder only.
-3. Standards: W3C-valid HTML, tokens used in CSS, BEM naming, no `!important`.
+3. Standards: W3C-valid HTML, tokens used in CSS, kebab-case naming with component prefix (see RULES.md), no `!important`.
 4. JavaScript: if present, it must be justified. If HTML or CSS can do the job, reject it.
 5. Generic AI look: check against the list in RULES.md.
 6. Accessibility: every UX/UI blocker and major finding is resolved.

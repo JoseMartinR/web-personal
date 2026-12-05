@@ -67,12 +67,12 @@ small {
 a {
   color: var(--color-text);
   text-decoration-line: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--border-width-thin);
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: var(--border-width-thick);
 }
 
 :focus-visible {
@@ -87,7 +87,7 @@ a:hover {
 
 hr {
   border: 0;
-  border-block-start: 1px solid var(--color-border);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
   margin-block: var(--space-8);
 }
 
