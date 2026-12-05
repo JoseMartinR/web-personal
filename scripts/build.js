@@ -45,6 +45,8 @@ for (const page of pages) {
     return readFileSync(file, "utf8").trimEnd();
   });
 
+  html = html.replaceAll("{{year}}", String(new Date().getFullYear()));
+
   if (!html.includes("</head>")) {
     throw new Error(`${page} has no closing </head> tag`);
   }
