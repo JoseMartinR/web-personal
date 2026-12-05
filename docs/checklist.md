@@ -12,7 +12,7 @@ Used by the supervisor before approving a component. Automated checks run first.
 
 ## Manual (owner)
 
-- [ ] Keyboard only: Tab, Shift+Tab, Enter, Space and Escape work, and the focus is always visible
+- [ ] Keyboard only: Tab, Shift+Tab, Enter and Space work, and the focus is always visible. Escape must close any dialog or popup; disclosures (details) do not need it.
 - [ ] Zoom to 200% and 400%: no content is lost and no horizontal scroll appears
 - [ ] Layout at 320 CSS px wide
 - [ ] Screen reader pass: NVDA on Windows or VoiceOver on Mac or iPhone
