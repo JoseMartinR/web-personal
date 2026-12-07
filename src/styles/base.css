@@ -107,3 +107,7 @@ pre {
 table {
   inline-size: 100%;
 }
+
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
