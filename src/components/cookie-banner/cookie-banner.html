@@ -1,0 +1,120 @@
+<div
+  class="cookie-banner-status"
+  role="status"
+  data-cookie-status
+  data-saved-message="[Placeholder: mensaje de preferencias guardadas]"
+></div>
+
+<dialog
+  class="cookie-banner"
+  aria-label="[Placeholder: nombre accesible del banner de cookies]"
+  data-cookie-banner
+>
+  <form method="dialog" class="cookie-banner-form">
+    <!-- Layer 1: notice and decisions -->
+    <div class="cookie-banner-layer cookie-banner-layer-notice">
+      <div class="cookie-banner-copy">
+        <h2 class="cookie-banner-title" id="cookie-banner-notice-title" tabindex="-1">
+          [Placeholder: título del aviso]
+        </h2>
+        <p class="cookie-banner-text">
+          [Placeholder: texto del aviso]
+          <a href="/legal.html#cookies">[Placeholder: enlace a la política de privacidad]</a>
+        </p>
+      </div>
+      <div class="cookie-banner-actions">
+        <!-- Decision buttons need JavaScript to save the choice, so they stay hidden without it. -->
+        <button
+          class="cookie-banner-button"
+          type="submit"
+          name="decision"
+          value="accept"
+          data-decision="accept"
+          data-js-only
+          hidden
+        >
+          [Placeholder: botón aceptar]
+        </button>
+        <button
+          class="cookie-banner-button"
+          type="submit"
+          name="decision"
+          value="reject"
+          data-decision="reject"
+          data-js-only
+          hidden
+        >
+          [Placeholder: botón rechazar]
+        </button>
+        <a class="cookie-banner-button" href="#cookie-settings">[Placeholder: botón configurar]</a>
+      </div>
+    </div>
+
+    <!-- Layer 2: settings, shown only when #cookie-settings is the target -->
+    <div class="cookie-banner-layer cookie-banner-layer-settings">
+      <a class="cookie-banner-button cookie-banner-back" href="#cookie-banner-notice-title"
+        >[Placeholder: volver]</a
+      >
+      <h2 class="cookie-banner-title" id="cookie-settings" tabindex="-1">
+        [Placeholder: título de configuración]
+      </h2>
+
+      <div class="cookie-banner-setting">
+        <div class="cookie-banner-setting-header">
+          <label class="cookie-banner-setting-name" for="cookie-banner-necessary"
+            >[Placeholder: nombre necesarias]</label
+          >
+          <input
+            class="cookie-banner-switch"
+            type="checkbox"
+            role="switch"
+            id="cookie-banner-necessary"
+            checked
+            disabled
+            aria-describedby="cookie-banner-necessary-text"
+          />
+        </div>
+        <p class="cookie-banner-setting-text" id="cookie-banner-necessary-text">
+          [Placeholder: descripción necesarias]
+          <a href="/legal.html#cookies">[Placeholder: más información]</a>
+        </p>
+      </div>
+
+      <h3 class="cookie-banner-subtitle" data-js-only hidden>[Placeholder: cookies opcionales]</h3>
+
+      <div class="cookie-banner-setting" data-js-only hidden>
+        <div class="cookie-banner-setting-header">
+          <label class="cookie-banner-setting-name" for="cookie-banner-analytics"
+            >[Placeholder: nombre analítica]</label
+          >
+          <input
+            class="cookie-banner-switch"
+            type="checkbox"
+            role="switch"
+            id="cookie-banner-analytics"
+            aria-describedby="cookie-banner-analytics-text"
+            data-analytics
+          />
+        </div>
+        <p class="cookie-banner-setting-text" id="cookie-banner-analytics-text">
+          [Placeholder: descripción analítica]
+          <a href="/legal.html#cookies">[Placeholder: más información]</a>
+        </p>
+      </div>
+
+      <div class="cookie-banner-save-wrap">
+        <button
+          class="cookie-banner-button cookie-banner-button-save"
+          type="submit"
+          name="decision"
+          value="save"
+          data-decision="save"
+          data-js-only
+          hidden
+        >
+          [Placeholder: guardar preferencias]
+        </button>
+      </div>
+    </div>
+  </form>
+</dialog>

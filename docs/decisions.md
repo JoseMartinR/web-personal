@@ -2,6 +2,25 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-07: cookie-banner approved
+
+- **Approved after second supervisor pass.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/cookie-banner.
+- **Closing conditions.** `defer` on the injected script is verified in `scripts/build.js`. The footer link is replaced with a real target before publishing (see the entry below).
+- **Desktop width from 40em.** The banner is 75% wide from `40em`, not `64em`, as an owner decision. Reason: the owner wants the centered panel on small laptops.
+- **Categories.** Necessary (fixed) and analytics (optional). The "functional" category was renamed to "necessary". Reason: the owner's decision; there is only one optional category.
+- **Analytics loading outside this component.** The banner only emits `cookie-consent-change`. GTM, GA4, Clarity and Consent Mode v2 belong to a separate analytics-injection component, which will include bot exclusion rules. Reason: separation of concerns and bot filtering.
+- **Footer history entries accepted.** Each open of the settings layer from the footer adds one history entry. Back closes the layer but not the banner. Reason: the least JavaScript that moves focus and keeps the layer reachable.
+- **Settings layer at 320 CSS px.** Verified without internal scroll. Reason: owner requirement from the memory file.
+- **No JavaScript, no banner.** Without JavaScript the banner does not open and no consent is stored or analytics loaded. Footer and inline links go to legal.html#cookies. Reason: D-03; analytics without consent is not allowed.
+- **Progressive layers with `:has()`.** The settings layer is shown only when `#cookie-settings` is the target. Browsers without `:has()` show both layers. Reason: D-05; the minimum supported versions follow from this.
+- **Escape does not close without a decision.** Reason: D-06; an accidental Escape must not record or hide the choice.
+- **Measured reserve space.** JavaScript measures the covered viewport and sets `--cookie-banner-height`, which reserves padding while the banner is open. Reason: V3-03; a CSS-only estimate cannot match the real viewport on mobile.
+- **Legal anchors pending.** `legal.html#cookies`, and later `#cookies-necesarias` and `#cookies-analitica`, are placeholders until the legal page exists. Reason: D-04.
+- **Global selectors exception.** `body:has(.cookie-banner[open])` and `html:has(.cookie-banner[open])` reserve space for the open banner, so they are global. Reason: the page must reserve space, which an element-scoped selector cannot do.
+- **State without `is-` prefix.** States use native attributes and selectors: `hidden`, `open` and `:target`. Reason: RULES.md prefers native HTML states; the banner has no class-based states to convert.
+- **Event contract.** `cookie-consent-change` is dispatched on document with `detail.analytics`. Reason: the analytics component listens to it instead of importing banner code.
+- **Storage.** Consent is stored under `localStorage` key `cookie-consent` as `{ analytics }`. Reason: the banner needs the choice on later page loads, and it is strictly necessary.
+
 ## 2026-12-05: site-footer approved
 
 - **Approved after final supervisor verification.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/site-footer.

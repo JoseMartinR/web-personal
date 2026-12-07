@@ -65,6 +65,20 @@
   --focus-offset: 2px;
   --target-size-min: 2.75rem;
 
+  /* Cookie banner */
+  --cookie-banner-width: 75%;
+  --cookie-banner-max-height: 80dvh;
+  --z-banner: 1000;
+  --radius-pill: 999px;
+
+  /* Switch */
+  --size-switch-width: 3rem;
+  --size-switch-track: 1.5rem;
+  --size-switch-thumb: 1rem;
+  --size-switch-travel: calc(
+    var(--size-switch-width) - var(--size-switch-thumb) - 2 * var(--space-1)
+  );
+
   /* Motion */
   --duration-fast: 150ms;
   --duration-base: 250ms;

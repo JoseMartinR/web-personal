@@ -1,0 +1,316 @@
+/* Reserve space for the open banner so focused or last content is not hidden (WCAG 2.4.11).
+   JavaScript sets --cookie-banner-height from the covered area. The rule applies only while
+   the dialog is open. Global selectors are a documented exception (docs/decisions.md). */
+body:has(.cookie-banner[open]) {
+  padding-block-end: var(--cookie-banner-height);
+}
+
+html:has(.cookie-banner[open]) {
+  scroll-padding-block-end: var(--cookie-banner-height);
+}
+
+/* Reset the native dialog styles and place it as a fixed bottom panel.
+   Do not set display here: a closed dialog must stay hidden by the browser. */
+.cookie-banner {
+  position: fixed;
+  inset-inline: 0;
+  inset-block: auto 0;
+  margin: 0;
+  max-inline-size: none;
+  max-block-size: var(--cookie-banner-max-height);
+  overflow-y: auto;
+  z-index: var(--z-banner);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 0;
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.cookie-banner-form {
+  margin: 0;
+}
+
+/* The native dialog styles would override the hidden attribute, so restore it here. */
+.cookie-banner [hidden] {
+  display: none;
+}
+
+/* Visually hidden, but kept in the accessibility tree so screen readers announce it.
+   display: none would remove it from that tree. The 1px size is the standard
+   visually hidden pattern. */
+.cookie-banner-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The notice is the default layer. The settings layer appears when its title is the
+   target, and the notice is hidden at the same time. Browsers without :has() show both
+   layers (accepted, see docs/decisions.md). */
+.cookie-banner-layer-settings {
+  display: none;
+}
+
+.cookie-banner:has(#cookie-settings:target) .cookie-banner-layer-notice {
+  display: none;
+}
+
+.cookie-banner:has(#cookie-settings:target) .cookie-banner-layer-settings {
+  display: block;
+  animation: cookie-banner-fade var(--duration-fast) ease-in;
+}
+
+/* Keeps each layer title visible when it becomes the target. */
+.cookie-banner-title {
+  font-size: var(--font-size-lg);
+  margin-block-end: var(--space-2);
+  scroll-margin-block-start: var(--space-4);
+}
+
+@keyframes cookie-banner-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Long unbroken strings must wrap instead of widening the banner. */
+.cookie-banner-copy,
+.cookie-banner-title,
+.cookie-banner-text,
+.cookie-banner-setting-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.cookie-banner-subtitle {
+  font-size: var(--font-size-base);
+  margin-block: var(--space-4) var(--space-2);
+}
+
+.cookie-banner-text,
+.cookie-banner-setting-text {
+  font-size: var(--font-size-sm);
+  margin-block-end: var(--space-2);
+}
+
+.cookie-banner-setting-text {
+  max-inline-size: var(--measure);
+}
+
+.cookie-banner-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  inline-size: 100%;
+  margin-block-start: var(--space-4);
+}
+
+.cookie-banner-save-wrap {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-4);
+}
+
+/* Every button shares the same minimum size. Links styled as buttons get the same look. */
+.cookie-banner-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size-min);
+  min-inline-size: 0;
+  padding-inline: var(--space-4);
+  padding-block: var(--space-2);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+
+/* Hover applies only to fine pointers, so it does not stick after a tap.
+   It changes the border color, not the background, so contrast is kept. */
+@media (hover: hover) and (pointer: fine) {
+  .cookie-banner-button:hover {
+    border-color: var(--color-text);
+  }
+
+  .cookie-banner-switch:not(:disabled):hover::after {
+    border-color: var(--color-text);
+  }
+}
+
+.cookie-banner-button:active {
+  background-color: var(--color-surface-strong);
+  color: var(--color-text-inverse);
+}
+
+.cookie-banner-button-save {
+  inline-size: 100%;
+}
+
+/* "Back" is sized to its label, like the other buttons. */
+.cookie-banner-back {
+  inline-size: fit-content;
+  margin-block-end: var(--space-4);
+}
+
+.cookie-banner-setting {
+  padding-block: var(--space-3);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.cookie-banner-setting-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cookie-banner-setting-name {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The hit area stays at --target-size-min (WCAG 2.5.5, AAA). The visible track
+   is drawn on ::after with the size tokens, which meets WCAG 2.5.8 (AA).
+   Non-text contrast (WCAG 1.4.11) of the border and thumb was checked against
+   --color-surface, the banner background. Recheck if that background changes. */
+.cookie-banner-switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--size-switch-width);
+  block-size: var(--target-size-min);
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cookie-banner-switch::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  block-size: var(--size-switch-track);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-background);
+}
+
+/* The thumb moves with translate, which does not trigger layout. */
+.cookie-banner-switch::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-1);
+  translate: 0 -50%;
+  inline-size: var(--size-switch-thumb);
+  block-size: var(--size-switch-thumb);
+  border-radius: 50%;
+  background-color: var(--color-border);
+  transition: translate var(--duration-fast) ease-in-out;
+}
+
+.cookie-banner-switch:checked::after {
+  background-color: var(--color-surface-strong);
+  border-color: var(--color-surface-strong);
+}
+
+.cookie-banner-switch:checked::before {
+  translate: var(--size-switch-travel) -50%;
+  background-color: var(--color-text-inverse);
+}
+
+/* The locked switch is drawn with a dashed border, so its state does not depend on color. */
+.cookie-banner-switch:disabled::after {
+  border-style: dashed;
+}
+
+/* On the locked necessary switch the border uses the light thumb color, so it stays
+   visible on the dark track. */
+.cookie-banner-switch:disabled:checked::after {
+  border-color: var(--color-text-inverse);
+}
+
+/* The locked necessary switch does not respond to the pointer. */
+.cookie-banner-switch:disabled {
+  cursor: not-allowed;
+}
+
+/* The switch hides its native appearance, so its focus ring is set explicitly (WCAG 2.4.7). */
+.cookie-banner-switch:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* Forced colors remove background colors, so the switch uses system colors. */
+@media (forced-colors: active) {
+  .cookie-banner-switch::after {
+    border-color: ButtonText;
+    background-color: Canvas;
+  }
+
+  .cookie-banner-switch::before {
+    background-color: ButtonText;
+  }
+
+  .cookie-banner-switch:checked::after {
+    background-color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .cookie-banner-switch:checked::before {
+    background-color: Canvas;
+  }
+}
+
+/* From 40em the banner becomes a centered panel with the decision buttons in a row. */
+@media (min-width: 40em) {
+  .cookie-banner {
+    inset-inline: 0;
+    inset-block-end: var(--space-4);
+    inline-size: var(--cookie-banner-width);
+    margin-inline: auto;
+    padding: var(--space-6);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .cookie-banner-layer-notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .cookie-banner-copy .cookie-banner-text {
+    max-inline-size: var(--measure);
+  }
+
+  .cookie-banner-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block-start: 0;
+  }
+
+  .cookie-banner-save-wrap {
+    align-items: flex-end;
+  }
+
+  .cookie-banner-button-save {
+    inline-size: auto;
+  }
+}
