@@ -7,6 +7,7 @@ Every agent used in this project. Register a new agent here before using it.
 | Constructor | agents/constructor.md | 1.0 | 2026-12-03 | Active |
 | UX/UI reviewer | agents/ux-ui.md | 1.0 | 2026-12-03 | Active |
 | Supervisor | agents/supervisor.md | 1.0 | 2026-12-03 | Active |
+| Design | agents/design.md | 1.0 | 2026-12-07 | Active |
 
 ## Approved components
 

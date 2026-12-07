@@ -16,6 +16,7 @@ Final gate before a component is merged. Verifies that the constructor and the U
 5. Generic AI look: check against the list in RULES.md.
 6. Accessibility: every UX/UI blocker and major finding is resolved.
 7. Automated checks: html-validate, Stylelint, ESLint, axe and Lighthouse all pass.
+8. Design: if a decision in docs/decisions.md covers this component, the implementation follows it. If no decision exists for a visual choice, flag it instead of accepting it silently.
 
 ## Output
 - APPROVED or REJECTED.
