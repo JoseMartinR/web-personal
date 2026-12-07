@@ -12,14 +12,22 @@ import { basename, join } from "node:path";
 const SRC = "src";
 const OUT = "dist";
 const INCLUDE = /<!--\s*include:\s*([a-z0-9-]+)\s*-->/g;
+const ANALYTICS_SRC = "/scripts/analytics.js";
 
 rmSync(OUT, { recursive: true, force: true });
-cpSync(join(SRC, "styles"), join(OUT, "styles"), { recursive: true });
+const ANALYTICS_FILE = join(SRC, "scripts", "analytics.js");
+if (!existsSync(ANALYTICS_FILE)) {
+  throw new Error(`Missing global module: ${ANALYTICS_FILE}`);
+}
+cpSync(ANALYTICS_FILE, join(OUT, "scripts", "analytics.js"));
 if (existsSync(join(SRC, "assets"))) {
   cpSync(join(SRC, "assets"), join(OUT, "assets"), { recursive: true });
 }
 mkdirSync(join(OUT, "styles", "components"), { recursive: true });
 mkdirSync(join(OUT, "scripts", "components"), { recursive: true });
+
+// Global analytics module, injected into every page.
+cpSync(join(SRC, "scripts", "analytics.js"), join(OUT, "scripts", "analytics.js"));
 
 function collect(names, extension) {
   return [...names]
@@ -64,9 +72,9 @@ for (const page of pages) {
     tags.push(`    <script src="/scripts/components/${pageName}.js" defer></script>`);
   }
 
-  if (tags.length > 0) {
-    html = html.replace("</head>", `${tags.join("\n")}\n  </head>`);
-  }
+  tags.push(`    <script src="${ANALYTICS_SRC}" defer></script>`);
+
+  html = html.replace("</head>", `${tags.join("\n")}\n  </head>`);
 
   writeFileSync(join(OUT, page), html);
   console.log(`Built ${pageName}: ${used.size} component(s)`);
