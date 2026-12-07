@@ -5,6 +5,9 @@ Parent: docs/site-brief.md
 ## Purpose
 Explain how personal data and cookies are handled, in plain language that is easy to scan.
 
+## Status
+Structure approved by the owner on 2026-12-07.
+
 ## Structure
 Grouped sections. Each has a title, a one-line description, and short points underneath:
 1. Data controller: who is responsible.
@@ -27,5 +30,5 @@ The owner writes the text, or a professional reviews it. The design agent propos
 GDPR (RGPD), the Spanish LOPDGDD and the LSSI-CE. This is not legal advice.
 
 ## Open questions
-- Whether a professional reviews the final text before publishing.
-- Which third-party services process data (contact form, analytics, fonts).
+- Professional review of the final text before publishing. Pending.
+- Which third-party services process data (contact form, analytics, fonts). GTM, GA4 and Clarity are covered in the cookie section.
