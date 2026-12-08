@@ -2,6 +2,18 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-07: analytics-module approved
+
+- **Approved after second supervisor review.** Agent versions: supervisor 1.0. Constructor and UX/UI do not apply, because this is a global module, not a component. Branch: feat/analytics-module.
+- **Global module, not a component.** `src/scripts/analytics.js` has no markup and no visible UI. `scripts/build.js` copies it to `dist/scripts/` and injects it with `defer` into every page. Reason: it loads third-party tags once per site and does not belong to any single page or component.
+- **Consent source.** Reads `cookie-consent` (`{ analytics: boolean }`) from localStorage on load and listens to `cookie-consent-change`, which the cookie banner dispatches after saving. Reason: the stored value covers the case where the event fires before the listener is registered.
+- **GTM always loads.** It loads on every visit with analytics denied by default. The user's choice is applied afterwards with `consent update`. Reason: Consent Mode v2.
+- **Clarity loads only after analytics consent.** It uses `consentv2` with `ad_Storage` and `analytics_Storage`. Reason: Clarity does not send data without explicit consent.
+- **Bot detection is a heuristic.** It is not a security measure.
+- **page_type is provisional.** It defaults to `unknown` until the pages define `data-page-type` and the measurement plan and tagging guide exist.
+- **Legal basis approved by the owner,** as described in docs/briefs/legal.md. Professional review of the final text is pending, as stated in that brief. This is not legal advice.
+- **CSP pending.** The GTM, GA4 and Clarity domains are added when the security headers work is done.
+
 ## 2026-12-07: cookie-banner approved
 
 - **Approved after second supervisor pass.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/cookie-banner.

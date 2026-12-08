@@ -41,6 +41,7 @@
 - Build include marker: `<!-- include: <name> -->`.
 - Component CSS and JavaScript are injected automatically by `scripts/build.js` into the `<head>` of each page that uses them. Never link component assets by hand.
 - Design proposals come from the design agent (`agents/design.md`). The owner makes every final design decision. Components built from a decision must cite it in `docs/decisions.md`.
+- Global modules: files in `src/scripts/` that are not components (for example `analytics.js`) are copied by `scripts/build.js` to `dist/scripts/` and injected into every page with `defer`. Each one needs an entry in `docs/decisions.md`.
 
 ## Git
 - Conventional Commits in English. Example title: `feat: add header component`.

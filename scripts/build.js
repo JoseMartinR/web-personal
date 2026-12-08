@@ -15,6 +15,9 @@ const INCLUDE = /<!--\s*include:\s*([a-z0-9-]+)\s*-->/g;
 
 rmSync(OUT, { recursive: true, force: true });
 cpSync(join(SRC, "styles"), join(OUT, "styles"), { recursive: true });
+if (existsSync(join(SRC, "scripts"))) {
+  cpSync(join(SRC, "scripts"), join(OUT, "scripts"), { recursive: true });
+}
 if (existsSync(join(SRC, "assets"))) {
   cpSync(join(SRC, "assets"), join(OUT, "assets"), { recursive: true });
 }
@@ -64,9 +67,9 @@ for (const page of pages) {
     tags.push(`    <script src="/scripts/components/${pageName}.js" defer></script>`);
   }
 
-  if (tags.length > 0) {
-    html = html.replace("</head>", `${tags.join("\n")}\n  </head>`);
-  }
+  tags.push(`    <script src="/scripts/analytics.js" defer></script>`);
+
+  html = html.replace("</head>", `${tags.join("\n")}\n  </head>`);
 
   writeFileSync(join(OUT, page), html);
   console.log(`Built ${pageName}: ${used.size} component(s)`);

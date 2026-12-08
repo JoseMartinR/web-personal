@@ -17,3 +17,4 @@ The supervisor adds an entry here after approving each component.
 | site-header | 2026-12-05 | 1.0 | 1.0 | 1.0 |
 | site-footer | 2026-12-05 | 1.0 | 1.0 | 1.0 |
 | cookie-banner | 2026-12-07 | 1.0 | 1.0 | 1.0 |
+| analytics-module (global module) | 2026-12-07 | 1.0 | N/A | 1.0 |
