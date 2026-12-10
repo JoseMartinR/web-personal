@@ -9,6 +9,7 @@ Used by the supervisor before approving a component. Automated checks run first.
 - [ ] JavaScript passes ESLint, if present
 - [ ] axe reports no violations
 - [ ] Lighthouse meets the thresholds in the CI configuration
+- [ ] Lighthouse CI audits every page in the build (index.html and legal.html)
 
 ## Manual (owner)
 
@@ -18,6 +19,7 @@ Used by the supervisor before approving a component. Automated checks run first.
 - [ ] Screen reader pass: NVDA on Windows or VoiceOver on Mac or iPhone
 - [ ] Reduced motion enabled in the operating system: no unnecessary animation
 - [ ] No interaction depends only on hover or color
+- [ ] Prose line length on desktop is at most 80ch (WCAG 1.4.8, AAA where viable)
 
 ## Code and rules
 

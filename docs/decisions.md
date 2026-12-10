@@ -2,6 +2,24 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-08: legal-info approved
+
+- **Approved.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/legal-page.
+- **Base.** docs/briefs/legal.md, with the structure approved on 2026-12-07. The owner wrote the text on 2026-12-08 and it lives in `legal-info.html`. The cookie data was checked against Microsoft documentation on 2026-12-08.
+- **Owner copy.** Allowed by the RULES.md amendment of 2026-12-08. The provisional notice is removed in the same change as the professional review, not before.
+- **Single content component.** It contains the h1 and all the content of `legal.html`, with no html, head, body, header or footer. Splitting it into several components was rejected because it is used on one page only.
+- **UX-03 (WCAG 1.4.8, AAA).** Resolved with the prose measure, see "2026-12-08: prose text measure". Value: 80ch.
+- **Anchors.** `#cookies` (section 7), `#cookies-necessary` and `#cookies-analytics` (linked from the banner), and `#legal-controller`, `#legal-data`, `#legal-basis`, `#legal-recipients`, `#legal-retention` and `#legal-rights` (summary and internal links).
+- **Verification.** Lighthouse CI audits `index.html` and `legal.html` and passes. Accessibility score of `legal.html` is 100 on mobile and desktop. Owner checks: keyboard, zoom 200 % and 400 %, 320 CSS px, NVDA heading navigation, scroll-margin against the header. NVDA on `details`: the title and content are announced; the expanded and collapsed state announcement was confirmed. VoiceOver on Safari: accepted risk, as in site-header.
+
+
+## 2026-12-08: prose text measure
+
+- **New token** --measure-prose: 80ch in tokens.css. --measure (65ch) is kept for other uses.
+- Global application. The rule is in base.css, at the end, inside min-width: 40em, targeting p, ul, ol, and dl. It also affects index.html.
+- No effect on mobile. At 320 px, the text is already narrower than the limit.
+- Reason. UX-03 (WCAG 1.4.8, AAA), which RULES.md requires wherever feasible. It is feasible, so it was not accepted as an exception.
+
 ## 2026-12-07: analytics-module approved
 
 - **Approved after second supervisor review.** Agent versions: supervisor 1.0. Constructor and UX/UI do not apply, because this is a global module, not a component. Branch: feat/analytics-module.
@@ -27,11 +45,11 @@ Record of project decisions and the reason behind each one. Add new entries at t
 - **Progressive layers with `:has()`.** The settings layer is shown only when `#cookie-settings` is the target. Browsers without `:has()` show both layers. Reason: D-05; the minimum supported versions follow from this.
 - **Escape does not close without a decision.** Reason: D-06; an accidental Escape must not record or hide the choice.
 - **Measured reserve space.** JavaScript measures the covered viewport and sets `--cookie-banner-height`, which reserves padding while the banner is open. Reason: V3-03; a CSS-only estimate cannot match the real viewport on mobile.
-- **Legal anchors pending.** `legal.html#cookies`, and later `#cookies-necesarias` and `#cookies-analitica`, are placeholders until the legal page exists. Reason: D-04.
-- **Global selectors exception.** `body:has(.cookie-banner[open])` and `html:has(.cookie-banner[open])` reserve space for the open banner, so they are global. Reason: the page must reserve space, which an element-scoped selector cannot do.
+- **Legal anchors resolved.** The banner links to `legal.html#cookies-necessary` and `legal.html#cookies-analytics`, which exist in legal-info (2026-12-08). The earlier names `#cookies-necesarias` and `#cookies-analitica` are obsolete. Reason: D-04.- **Global selectors exception.** `body:has(.cookie-banner[open])` and `html:has(.cookie-banner[open])` reserve space for the open banner, so they are global. Reason: the page must reserve space, which an element-scoped selector cannot do.
 - **State without `is-` prefix.** States use native attributes and selectors: `hidden`, `open` and `:target`. Reason: RULES.md prefers native HTML states; the banner has no class-based states to convert.
 - **Event contract.** `cookie-consent-change` is dispatched on document with `detail.analytics`. Reason: the analytics component listens to it instead of importing banner code.
 - **Storage.** Consent is stored under `localStorage` key `cookie-consent` as `{ analytics }`. Reason: the banner needs the choice on later page loads, and it is strictly necessary.
+- **Legal anchors set.** The banner links to `legal.html#cookies-necessary` and `legal.html#cookies-analytics`, defined in legal-info (2026-12-08). Pending: update the banner links in the component.
 
 ## 2026-12-05: site-footer approved
 

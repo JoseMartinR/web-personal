@@ -21,3 +21,4 @@ No large images and no image transitions. They weigh the page down.
 - No sections that distract from reading or contact.
 - No identical card grids (see RULES.md).
 - No filler sections or decorative text.
+- Prose measure: at most 80ch on desktop (`--measure-prose`, see docs/decisions.md).

@@ -58,6 +58,7 @@
 
   /* Layout */
   --measure: 65ch;
+  --measure-prose: 80ch;
   --content-width: 70rem;
 
   /* Focus and interaction */

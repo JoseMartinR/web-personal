@@ -38,16 +38,6 @@ h4 {
   font-size: var(--font-size-base);
 }
 
-@media (min-width: 40em) {
-  h1 {
-    font-size: var(--font-size-3xl);
-  }
-
-  h2 {
-    font-size: var(--font-size-2xl);
-  }
-}
-
 p,
 ul,
 ol,
@@ -110,4 +100,21 @@ table {
 
 [tabindex="-1"]:focus:not(:focus-visible) {
   outline: none;
+}
+
+@media (min-width: 40em) {
+  h1 {
+    font-size: var(--font-size-3xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-2xl);
+  }
+
+  p,
+  ul,
+  ol,
+  dl {
+    max-inline-size: var(--measure-prose);
+  }
 }
