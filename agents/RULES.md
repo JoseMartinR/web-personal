@@ -5,11 +5,13 @@
 - No frameworks, no UI libraries, no CSS preprocessors, no runtime dependencies.
 - Node.js is used only for tooling: tests, validation and `scripts/build.js`.
 - Build components, never full pages. The owner assembles pages.
+- A content component may contain the full body content of a single page (for example a legal page). It never contains the document shell: html, head, body, header or footer.
 
 ## Language
 - Conversation with the owner: Spanish.
 - Code, comments, file names, class names, commit titles and commit bodies: English.
-- Visible text: `lorem ipsum` or `[Placeholder: short description]`. Never write final copy.
+- Visible text: `lorem ipsum` or `[Placeholder: short description]` by default. Copy written by the owner may be used where the owner supplies it and the page brief says so (for example docs/briefs/legal.md). Agents never write or suggest visible copy. Each page with owner copy is recorded in docs/decisions.md.
+
 
 ## Standards
 - HTML: valid per W3C. Semantic elements first. Never use `div` when a semantic element fits.
