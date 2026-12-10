@@ -32,3 +32,32 @@ test("index.html has no WCAG 2.2 AA violations with the mobile menu open", async
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   expect(results.violations).toEqual([]);
 });
+
+test("index.html has no WCAG 2.2 AA violations on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/index.html");
+  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("index.html does not scroll horizontally at 400% zoom equivalent", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/index.html");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("transitions are removed under reduced motion", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto("http://localhost:4173/index.html");
+  const durations = await page.evaluate(() =>
+    [...document.querySelectorAll("*")]
+      .map((el) => getComputedStyle(el).transitionDuration)
+      .filter((d) => d.split(",").some((part) => part.trim() !== "0s"))
+  );
+  await context.close();
+  expect(durations).toEqual([]);
+});

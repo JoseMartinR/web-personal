@@ -12,8 +12,8 @@ Structure approved by the owner on 2026-12-07. Content written by the owner on 2
 Grouped sections. Each has a title, a one-line description, and short points underneath:
 1. Data controller: who is responsible.
 2. Data collected and why.
-3. Legal basis for each purpose. Analytics runs only after the visitor accepts, so consent is the legal basis for it.
-4. Recipients and third-party services: Google Tag Manager and Microsoft Clarity, with their purpose and where they process data. Any contact form service goes here too.
+3. Legal basis for each purpose. Google Tag Manager loads on every visit in consent-denied mode, without sending data. Analytics data is sent only after the visitor accepts, so consent is the legal basis for it.
+4. Recipients and third-party services: Google Tag Manager (loads on every visit, sends data only after consent) and Microsoft Clarity (loads only after consent), with their purpose and where they process data.
 5. Retention periods.
 6. Rights and how to exercise them.
 7. Cookies. Its own section with the anchor #cookies, linked from the cookie banner. Lists the cookies in use and how to change the choice.
@@ -35,5 +35,4 @@ GDPR (RGPD), the Spanish LOPDGDD and the LSSI-CE. This is not legal advice.
 ## Open questions
 - Professional review of the final text before publishing. Pending.
 - Contact form: none on the site. Not applicable to the text.
-- GA4: not active on the site. The text currently describes it (summary, section 4, cookie list). Remove those mentions before publishing, unless activation is confirmed.
 - Verify the durations of CLID, MR, ANONCHK and SM if the provider documentation changes.
