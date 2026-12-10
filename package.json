@@ -15,9 +15,12 @@
     "lint:js": "eslint .",
     "format": "prettier --write \"src/**/*.{html,css,js}\" \"scripts/**/*.js\" \"tests/**/*.js\" \"*.{js,mjs,json}\"",
     "format:check": "prettier --check \"src/**/*.{html,css,js}\" \"scripts/**/*.js\" \"tests/**/*.js\" \"*.{js,mjs,json}\"",
+    "check:registry": "node scripts/check-registry.js",
     "test:a11y": "playwright test",
     "test:perf": "lhci autorun",
-    "test": "npm run build && npm run lint && npm run test:a11y && npm run test:perf"
+    "test:perf:desktop": "lhci autorun --config=lighthouserc.desktop.json",
+    "print:scores": "node scripts/print-scores.js",
+    "test": "npm run build && npm run lint && npm run check:registry && npm run test:a11y && npm run test:perf && npm run test:perf:desktop && npm run print:scores"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

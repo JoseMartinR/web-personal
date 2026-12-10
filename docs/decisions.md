@@ -2,7 +2,13 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
-## 2026-12-08: legal-info approved
+## 2026-12-10: Cookie links name their category
+
+- **Content change, not design.** The two links "Más información" in the cookie banner were replaced by placeholders that name the category: necessary cookies and analytics cookies. Reason: Lighthouse link-text fails on generic link text, and each link must describe its destination.
+- **Owner decision.** The owner writes the final wording. The placeholders describe the target, not the copy.
+- **Render-blocking warnings accepted.** Lighthouse reports four render-blocking CSS requests on index and legal, as a warning. Reason: the stylesheets are needed for the first render; combining them is a separate build change, not yet decided.
+
+## 2026-12-10: legal-info approved
 
 - **Approved.** Agent versions: constructor 1.0, UX/UI reviewer 1.0, supervisor 1.0. Branch: feat/legal-page.
 - **Base.** docs/briefs/legal.md, with the structure approved on 2026-12-07. The owner wrote the text on 2026-12-08 and it lives in `legal-info.html`. The cookie data was checked against Microsoft documentation on 2026-12-08.

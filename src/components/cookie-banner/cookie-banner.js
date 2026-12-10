@@ -130,7 +130,6 @@
     if (pageMain) pageMain.focus({ preventScroll: true });
   });
 
-  // Footer link, and the banner's own "Configurar" and "Volver" links, open layers
   // The footer link and the banner's own links open layers with JavaScript so that focus moves to the title. See docs/decisions.md.
   document.addEventListener("click", (event) => {
     const footerTrigger = event.target.closest("[data-open-cookie-settings]");
