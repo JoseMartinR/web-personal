@@ -2,6 +2,18 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-15: home-banner layout
+
+- **Owner decision, mobile layout.** The portrait is hidden below 64em (`display: none`). The name and the summary stack at full width. Reason: at 200% text size, the name and the portrait cannot share a row at 320 CSS px without horizontal scroll (WCAG 1.4.10), and a smaller portrait still leaves the name too narrow.
+- **Owner decision, desktop layout.** From 64em, the name spans the full width in the first row. Below it, the summary takes two thirds on the left and the portrait one third on the right. The DOM order (heading, summary, portrait) is kept on purpose and matches the visual order. The 64em breakpoint avoids a large empty area on big screens.
+- **Owner decision, portrait is decorative.** The portrait is a personal photo shown only on desktop. It conveys no information that is not already in the heading, so it has `alt=""` and is hidden on mobile. The owner accepts that screen reader users do not hear it.
+- **Owner decision, portrait shape.** Square on desktop (`border-radius: 0`). This replaces the earlier decision of a circle at every size.
+- **Portrait file.** WebP, served from `/assets/images/portrait-placeholder.webp`. `object-fit: cover`, with `width` and `height` declared. No `loading="lazy"`, because the image is above the fold on desktop.
+- **Portrait size token.** `--size-portrait-lg` (12rem) is in `tokens.css`.
+- **Heading and summary copy.** Option A: The heading "José Manuel Martín" and the summary are owner copy, allowed by the amendment to `docs/briefs/home.md` of 2026-12-15.
+- **Known review findings.** UX-01 (reading order) complies with WCAG 1.3.2: the DOM order matches the visual order on desktop, and the portrait is hidden on mobile. UX-02 (alt text on a hidden image) was resolved by making the image decorative. Both are recorded here because the component is escalated after two review passes.
+- **Open items.** Provide the final photo. Check that the summary fits in 4 to 5 lines on mobile at 320 CSS px.
+
 ## 2026-12-10: Cookie links name their category
 
 - **Content change, not design.** The two links "Más información" in the cookie banner were replaced by placeholders that name the category: necessary cookies and analytics cookies. Reason: Lighthouse link-text fails on generic link text, and each link must describe its destination.

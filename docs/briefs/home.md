@@ -16,6 +16,9 @@ Not decided. See open questions.
 - Project summaries must not form an identical card grid.
 - Do not repeat the full about content. Link to the about page instead.
 
+## Owner copy
+- The owner supplies the heading text ("José Manuel Martín") and the summary text for this page. Recorded in docs/decisions.md.
+
 ## Open questions
 - Sections and their order.
 - Layout with 2 projects and with 5 projects.

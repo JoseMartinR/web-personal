@@ -1,0 +1,48 @@
+.home-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "name"
+    "summary";
+  gap: var(--space-6);
+  align-items: center;
+  padding-inline: var(--space-4);
+}
+
+.home-banner-name {
+  grid-area: name;
+  min-inline-size: 0;
+}
+
+.home-banner-summary {
+  grid-area: summary;
+  max-inline-size: var(--measure-prose);
+  font-size: var(--font-size-lg);
+}
+
+.home-banner-portrait {
+  display: none;
+  object-fit: cover;
+}
+
+@media (min-width: 64em) {
+  .home-banner {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "name name"
+      "summary portrait";
+    padding-inline: var(--space-8);
+  }
+
+  .home-banner-portrait {
+    display: block;
+    grid-area: portrait;
+    justify-self: center;
+    inline-size: var(--size-portrait-lg);
+    block-size: var(--size-portrait-lg);
+  }
+
+  .home-banner-summary {
+    font-size: var(--font-size-xl);
+  }
+}

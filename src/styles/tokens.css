@@ -83,6 +83,9 @@
   /* Motion */
   --duration-fast: 150ms;
   --duration-base: 250ms;
+
+  /* Portrait */
+  --size-portrait-lg: 12rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
