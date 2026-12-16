@@ -98,7 +98,7 @@
 
 @media (min-width: 40em) {
   .site-footer {
-    padding-inline: var(--space-8);
+    padding-inline: 0;
   }
 
   .site-footer-top {
@@ -106,6 +106,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-8);
+    padding-inline: var(--space-48);
   }
 
   .site-footer-social-list {
@@ -117,5 +118,6 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding-inline: var(--space-48);
   }
 }

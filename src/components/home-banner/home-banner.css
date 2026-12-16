@@ -7,6 +7,7 @@
   gap: var(--space-6);
   align-items: center;
   padding-inline: var(--space-4);
+  margin: var(--space-4) auto;
 }
 
 .home-banner-name {
@@ -31,7 +32,8 @@
     grid-template-areas:
       "name name"
       "summary portrait";
-    padding-inline: var(--space-8);
+    padding-inline: var(--space-48);
+    margin: var(--space-8) auto;
   }
 
   .home-banner-portrait {
