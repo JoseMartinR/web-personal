@@ -1,0 +1,155 @@
+/* src/components/companies-show/companies-show.css */
+
+.companies-show {
+  margin-block: var(--space-12);
+  padding-inline: var(--space-4);
+}
+
+.companies-show-title {
+  margin-block-end: var(--space-6);
+  font-size: var(--font-size-lg);
+}
+
+.companies-show-track {
+  position: relative;
+}
+
+.companies-show-viewport {
+  position: relative;
+}
+
+/* Edge fades live on the viewport, not on the scroller, so the focus outline stays fully visible. */
+.companies-show-viewport::before,
+.companies-show-viewport::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: var(--space-8);
+  pointer-events: none;
+}
+
+.companies-show-viewport::before {
+  inset-inline-start: 0;
+  background: linear-gradient(to right, var(--color-background), transparent);
+}
+
+.companies-show-viewport::after {
+  inset-inline-end: 0;
+  background: linear-gradient(to left, var(--color-background), transparent);
+}
+
+.companies-show-scroller {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--space-8);
+  scrollbar-width: none;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-8);
+}
+
+.companies-show-list {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-inline-size: none;
+}
+
+.companies-show-item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.companies-show-item img {
+  inline-size: auto;
+  block-size: var(--size-logo-height);
+}
+
+/* Hidden on mobile at all times. On desktop, only shown when JavaScript removes the hidden attribute. */
+.companies-show-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size-min);
+  block-size: var(--target-size-min);
+  padding: 0;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.companies-show-icon {
+  inline-size: var(--space-6);
+  block-size: var(--space-6);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--border-width-thick);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .companies-show-button:hover {
+    background-color: var(--color-surface);
+  }
+}
+
+.companies-show-button:active {
+  background-color: var(--color-surface-strong);
+  border-color: var(--color-surface-strong);
+  color: var(--color-text-inverse);
+}
+
+@media (min-width: 64em) {
+  .companies-show {
+    padding-inline: var(--space-48);
+  }
+
+  .companies-show-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .companies-show-item img {
+    block-size: var(--size-logo-height-lg);
+  }
+
+  /* Leaves room for the buttons so they never sit over a logo. */
+  .companies-show-viewport {
+    margin-inline: var(--space-16);
+  }
+
+  .companies-show-button:not([hidden]) {
+    display: inline-flex;
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+
+  .companies-show-button[data-direction="prev"] {
+    inset-inline-start: 0;
+  }
+
+  .companies-show-button[data-direction="next"] {
+    inset-inline-end: 0;
+  }
+
+  /* Without JavaScript the native scrollbar stays visible on desktop. */
+  .companies-show-scroller {
+    scrollbar-width: auto;
+  }
+
+  .companies-show-track:has(.companies-show-button:not([hidden])) .companies-show-scroller {
+    scrollbar-width: none;
+  }
+
+  /* Edge fades only when the buttons are shown, meaning the row overflows. */
+  .companies-show-track:not(:has(.companies-show-button:not([hidden])))
+    .companies-show-viewport::before,
+  .companies-show-track:not(:has(.companies-show-button:not([hidden])))
+    .companies-show-viewport::after {
+    display: none;
+  }
+}

@@ -70,6 +70,10 @@
   --focus-offset: 2px;
   --target-size-min: 2.75rem;
 
+  /* Logos */
+  --size-logo-height: 2.5rem;
+  --size-logo-height-lg: 3rem;
+
   /* Cookie banner */
   --cookie-banner-width: 75%;
   --cookie-banner-max-height: 80dvh;
