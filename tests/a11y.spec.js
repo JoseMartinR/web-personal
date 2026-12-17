@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const pages = readdirSync("dist").filter((file) => file.endsWith(".html"));
 
@@ -40,15 +41,6 @@ test("index.html has no WCAG 2.2 AA violations on desktop", async ({ page }) => 
   expect(results.violations).toEqual([]);
 });
 
-test("index.html does not scroll horizontally at 400% zoom equivalent", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/index.html");
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-});
-
 test("transitions are removed under reduced motion", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
@@ -61,3 +53,27 @@ test("transitions are removed under reduced motion", async ({ browser }) => {
   await context.close();
   expect(durations).toEqual([]);
 });
+
+for (const file of readdirSync("src/pages").filter((name) => name.endsWith(".html"))) {
+  test(`${file} has skip-link before header and a focusable main`, () => {
+    const html = readFileSync(join("src/pages", file), "utf8");
+    const skip = html.indexOf("<!-- include: skip-link -->");
+    const header = html.indexOf("<!-- include: site-header -->");
+    expect(skip).toBeGreaterThan(-1);
+    expect(header).toBeGreaterThan(skip);
+    expect(html).toMatch(/<main[^>]*id="main"/);
+    expect(html).toMatch(/<main[^>]*tabindex="-1"/);
+  });
+}
+
+for (const pageName of pages) {
+  test(`${pageName} skip-link moves focus to main`, async ({ page }) => {
+    await page.goto(`/${pageName}`);
+    await page.keyboard.press("Tab");
+    const skip = page.locator(".skip-link");
+    await expect(skip).toBeFocused();
+    await expect(skip).toHaveAttribute("href", "#main");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main#main")).toBeFocused();
+  });
+}

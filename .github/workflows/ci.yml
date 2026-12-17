@@ -20,7 +20,7 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
-      - run: npm test
+      - name: Run npm test
+        run: npm test
         env:
           EXPECT_GA4: ${{ vars.EXPECT_GA4 }}
-      
