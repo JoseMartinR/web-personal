@@ -2,6 +2,24 @@
 
 Record of project decisions and the reason behind each one. Add new entries at the top.
 
+## 2026-12-17: companies-show
+
+- **Content.** Heading is a placeholder until the owner supplies the final copy. Logos are WebP files in `/assets/images/logos/`, in this order: BBVA, RIU, Hiperdino, Vodafone, Endesa, Logitravel, Bankinter, Hotelbeds, HomeServe, UNED, Viajes El Corte Inglés, Bahía Príncipe.
+- **Scroll row.** One horizontal row that scrolls inside the component, never the page. The native scrollbar is hidden on mobile and, on desktop, only while the buttons are active. The scroller has `tabindex="0"`, `role="group"` and `aria-labelledby` pointing to the heading.
+- **Mobile.** No buttons below `64em`. The next logo stays partly visible to show that the row scrolls. Edge fades sit on `.companies-show-viewport`, not on the scroller, so the focus outline is not masked.
+- **Desktop.** From `64em`, two circular buttons sit outside the logo area. The section uses `padding-inline: var(--space-48)`, and the viewport uses `margin-inline: var(--space-16)` so the buttons never sit over a logo. Edge fades show only while the buttons are shown.
+- **Looping.** Next on the last logo goes to the first, and previous on the first goes to the last. The controls never show a disabled state, because the owner wants the list to feel endless.
+- **JavaScript.** `companies-show.js` is needed to scroll one logo per click and to wrap at both ends. HTML and CSS cannot do either. Without JavaScript the buttons stay hidden and the row remains usable by touch and keyboard. Reduced motion uses `behavior: "auto"`.
+- **Logo size.** `--size-logo-height` (2.5rem) on mobile and `--size-logo-height-lg` (3rem) from `64em`, both in `tokens.css`. Width follows the aspect ratio. The `width` and `height` attributes match each WebP's intrinsic size, to avoid layout shift.
+- **Review.** Two UX/UI passes. Findings CS-01 to CS-19 and their resolution are in the review report. Open items: the owner's final heading copy, and the manual checks (keyboard, zoom, NVDA, no JavaScript, reduced motion, script behavior).
+- **Accepted risks.** VoiceOver on Safari is unverified, the same accepted risk as `site-header`. Owner decision pending on the global `role="list"` exception described below.
+
+## 2026-12-17: role "list" exception in html-validate
+
+- **Global exception to `no-redundant-role`.** `.htmlvalidate.json` sets `exclude: ["list"]`, so `role="list"` is allowed on any element in the site. All other redundant roles still produce errors.
+- **Reason.** Safari removes list semantics from a `ul` with `list-style: none`, so VoiceOver would not announce the list in `companies-show`. A single-line `htmlvalidate-disable-next` directive did not take effect with the installed `html-validate` version, so the configuration exclusion is the option that works here.
+- **Decision pending.** The owner must accept this global scope, or remove `role="list"` instead. The alternative keeps the rule fully active and accepts the loss of list semantics in Safari.
+
 ## 2026-12-15: home-banner layout
 
 - **Owner decision, mobile layout.** The portrait is hidden below 64em (`display: none`). The name and the summary stack at full width. Reason: at 200% text size, the name and the portrait cannot share a row at 320 CSS px without horizontal scroll (WCAG 1.4.10), and a smaller portrait still leaves the name too narrow.

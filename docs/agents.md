@@ -21,4 +21,5 @@ The supervisor adds an entry here after approving each component.
 | analytics-module | 2026-12-07 | 1.0 | N/A | 1.0 |
 | legal-info | 2026-12-08 | 1.0 | 1.0 | 1.0 |
 | home-banner | 2026-12-15 | 1.0 | 1.0 | 1.0 |
-| skip-link | 2026-12-15 | 1.0 | WIP | WIP |
+| skip-link | 2026-12-17 | 1.0 | 1.0 | N/A |
+| companies-show | 2026-12-17 | 1.0 | 1.0 | 1.0 |
