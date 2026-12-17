@@ -77,3 +77,22 @@ for (const pageName of pages) {
     await expect(page.locator("main#main")).toBeFocused();
   });
 }
+
+test("diagnose overflow at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/index.html");
+  const result = await page.evaluate(() => {
+    const overflow = () =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    const base = overflow();
+    const culprits = [];
+    for (const el of document.querySelectorAll("body > *")) {
+      const previous = el.style.display;
+      el.style.display = "none";
+      if (overflow() < base) culprits.push(`${el.tagName.toLowerCase()}.${el.className}`);
+      el.style.display = previous;
+    }
+    return { base, culprits };
+  });
+  console.log(result);
+});
