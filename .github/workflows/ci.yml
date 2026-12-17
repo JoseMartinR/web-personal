@@ -24,7 +24,3 @@ jobs:
         run: npm test
         env:
           EXPECT_GA4: ${{ vars.EXPECT_GA4 }}
-
-      - name: Diagnose horizontal overflow
-        if: failure()
-        run: npx playwright test tests/a11y.spec.js -g "diagnose overflow"
