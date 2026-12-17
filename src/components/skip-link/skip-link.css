@@ -1,0 +1,24 @@
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-banner);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size-min);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-strong);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-semibold);
+  text-decoration-line: none;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:active {
+  background-color: var(--color-text);
+}

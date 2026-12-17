@@ -2,28 +2,30 @@
   class="cookie-banner-status"
   role="status"
   data-cookie-status
-  data-saved-message="[Placeholder: mensaje de preferencias guardadas]"
+  data-saved-message="Has guardado tus preferencias de cookies pero puedes cambiarlas en cualquier momento."
 ></div>
 
 <dialog
   class="cookie-banner"
-  aria-label="[Placeholder: nombre accesible del banner de cookies]"
+  aria-label="Banner de cookies, selecciona tus preferencias"
   data-cookie-banner
 >
   <form method="dialog" class="cookie-banner-form">
-    <!-- Layer 1: notice and decisions -->
     <div class="cookie-banner-layer cookie-banner-layer-notice">
       <div class="cookie-banner-copy">
         <h2 class="cookie-banner-title" id="cookie-banner-notice-title" tabindex="-1">
-          [Placeholder: título del aviso]
+          Utilizo cookies en esta web
         </h2>
         <p class="cookie-banner-text">
-          [Placeholder: texto del aviso]
-          <a href="/legal.html#cookies">[Placeholder: enlace a la política de privacidad]</a>
+          <b><u>¿Qué es una cookie?:</u></b> Las cookies son pequeños textos que
+          <b>guardan información sobre tu visita</b> en esta web.<br /><br />
+          <b><u>¿Para qué las utilizo?:</u></b> Utilizo estas cookies para analizar el tráfico y las
+          interacciones que haces durante tu visita para mejorar esta web y la experiencia que
+          tienes en ella.<br /><br />
+          <a href="/legal.html#cookies">Más información sobre cookies</a>
         </p>
       </div>
       <div class="cookie-banner-actions">
-        <!-- Decision buttons need JavaScript to save the choice, so they stay hidden without it. -->
         <button
           class="cookie-banner-button"
           type="submit"
@@ -33,7 +35,7 @@
           data-js-only
           hidden
         >
-          [Placeholder: botón aceptar]
+          Aceptar cookies
         </button>
         <button
           class="cookie-banner-button"
@@ -78,9 +80,7 @@
           Utilizo las mínimas cookies posibles para que puedas navegar por la web y utilizar todas
           sus funciones. Estas cookies o similares no se comparten con terceros ni se guardan en
           servicios ni bases de datos internas.
-          <a href="/legal.html#cookies-necessary"
-            >[Placeholder: más información sobre cookies necesarias]</a
-          >
+          <a href="/legal.html#cookies-necessary">Más información sobre cookies necesarias</a>
         </p>
       </div>
 
@@ -105,9 +105,7 @@
             >páginas que se visitan o tiempo en página entre otras</i
           >) y también <b>grabación de las sesiones anónimas</b> para entender como se utiliza la
           web y mejorar tu experiencia.
-          <a href="/legal.html#cookies-analytics"
-            >[Placeholder: más información sobre cookies de analítica]</a
-          >
+          <a href="/legal.html#cookies-analytics">Más información sobre cookies de analítica</a>
         </p>
       </div>
 

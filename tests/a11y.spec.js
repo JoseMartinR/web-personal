@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const pages = readdirSync("dist").filter((file) => file.endsWith(".html"));
 
@@ -61,3 +62,33 @@ test("transitions are removed under reduced motion", async ({ browser }) => {
   await context.close();
   expect(durations).toEqual([]);
 });
+
+test("diagnose focus on load", async ({ page }) => {
+  await page.goto("/index.html");
+  const onLoad = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120));
+  console.log("on load:", onLoad);
+});
+
+for (const file of readdirSync("src/pages").filter((name) => name.endsWith(".html"))) {
+  test(`${file} has skip-link before header and a focusable main`, () => {
+    const html = readFileSync(join("src/pages", file), "utf8");
+    const skip = html.indexOf("<!-- include: skip-link -->");
+    const header = html.indexOf("<!-- include: site-header -->");
+    expect(skip).toBeGreaterThan(-1);
+    expect(header).toBeGreaterThan(skip);
+    expect(html).toMatch(/<main[^>]*id="main"/);
+    expect(html).toMatch(/<main[^>]*tabindex="-1"/);
+  });
+}
+
+for (const pageName of pages) {
+  test(`${pageName} skip-link moves focus to main`, async ({ page }) => {
+    await page.goto(`/${pageName}`);
+    await page.keyboard.press("Tab");
+    const skip = page.locator(".skip-link");
+    await expect(skip).toBeFocused();
+    await expect(skip).toHaveAttribute("href", "#main");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main#main")).toBeFocused();
+  });
+}

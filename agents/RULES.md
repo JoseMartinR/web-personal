@@ -11,6 +11,7 @@
 - Conversation with the owner: Spanish.
 - Code, comments, file names, class names, commit titles and commit bodies: English.
 - Visible text: `lorem ipsum` or `[Placeholder: short description]` by default. Copy written by the owner may be used where the owner supplies it and the page brief says so (for example docs/briefs/legal.md). Agents never write or suggest visible copy. Each page with owner copy is recorded in docs/decisions.md.
+- Visible text written by the agents is placeholder only. Text written by the owner is used as is.
 
 
 ## Standards
@@ -44,6 +45,8 @@
 - Component CSS and JavaScript are injected automatically by `scripts/build.js` into the `<head>` of each page that uses them. Never link component assets by hand.
 - Design proposals come from the design agent (`agents/design.md`). The owner makes every final design decision. Components built from a decision must cite it in `docs/decisions.md`.
 - Global modules: files in `src/scripts/` that are not components (for example `analytics.js`) are copied by `scripts/build.js` to `dist/scripts/` and injected into every page with `defer`. Each one needs an entry in `docs/decisions.md`.
+- Every page starts with `<!-- include: skip-link -->`, before `<!-- include: site-header -->`.
+- The `<main>` element has `id="main"` and `tabindex="-1"`. The skip link targets it.
 
 ## Git
 - Conventional Commits in English. Example title: `feat: add header component`.

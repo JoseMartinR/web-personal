@@ -99,7 +99,7 @@
   if (saved) {
     banner.close();
   } else {
-    banner.show();
+    banner.setAttribute("open", "");
   }
   syncBannerHeight();
 
